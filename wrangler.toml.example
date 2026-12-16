@@ -1,0 +1,31 @@
+name = "gatewayless-bank-crypto-autopay"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "autopay-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[triggers]
+crons = ["*/2 * * * *"]
+
+[vars]
+RESERVATION_TTL_MINUTES = "15"
+SMS_AMOUNT_UNIT = "toman"
+BANK_CARD_NUMBER = "6037-99XX-XXXX-XXXX"
+BANK_CARD_HOLDER = "Your Full Name"
+BANK_ACCOUNT_FILTER = ""
+CRYPTO_TRC20_ADDRESS = "TYourTronWalletAddressHere"
+CRYPTO_TON_ADDRESS = "UQYourTonWalletAddressHere"
+CRYPTO_BEP20_ADDRESS = "0xYourBscWalletAddressHere"
+
+# Required secrets (set via `npx wrangler secret put <KEY>`):
+# - WEBHOOK_SECRET          (protects POST /webhook/bank-sms and POST /webhook/crypto-check)
+#
+# Optional secrets:
+# - API_AUTH_TOKEN          (optional Bearer token for POST /api/orders in production)
+# - TRONGRID_API_KEY        (optional TronGrid Pro API key for higher rate limits)
+# - TONCENTER_API_KEY       (optional TON Center API key for higher rate limits)
+# - BSCSCAN_API_KEY         (required only if verifying BEP20 via BscScan/Etherscan v2 API)
+# - ORDER_PAID_WEBHOOK_URL  (optional callback URL notified when an order is marked paid)
